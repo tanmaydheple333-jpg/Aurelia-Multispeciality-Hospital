@@ -1,0 +1,1140 @@
+<a!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Multispeciality Hospital & Research Centre | Chhatrapati Sambhajinagar</title>
+  <meta name="description" content="NABH-accredited multispeciality hospital in Chhatrapati Sambhajinagar offering 24/7 emergency, cardiac, neuro, ortho, maternity, and oncology care with instant WhatsApp appointment booking." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F172A',
+              light: '#1E293B',
+              soft: '#334155',
+            },
+            tealmed: {
+              DEFAULT: '#0D9488',
+              dark: '#0F766E',
+              light: '#14B8A6',
+              pale: '#F0FDFA',
+              border: '#CCFBF1',
+            },
+            alabaster: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .editorial-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAFC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Smooth accordion / details animation */
+    .dept-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .dept-details.open {
+      grid-template-rows: 1fr;
+    }
+    .dept-details-inner {
+      overflow: hidden;
+    }
+
+    /* Pulse indicator for 24/7 Emergency */
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: subtlePulse 2s ease-in-out infinite;
+    }
+
+    /* Subtle card hover */
+    .clinical-card {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .clinical-card:hover {
+      border-color: #99F6E4;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-white text-navy selection:bg-tealmed/15 selection:text-tealmed-dark">
+
+  <!-- =========================================================
+       1. TOP EMERGENCY UTILITY BAR
+  ========================================================== -->
+  <div class="bg-navy text-white text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <!-- Left: Emergency Helpline & Ambulance -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        <a href="tel:+912402458900" class="inline-flex items-center gap-2 font-semibold text-white hover:text-tealmed-light transition-colors">
+          <span class="relative flex h-2 w-2">
+            <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-rose-500"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+          </span>
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span>24/7 Emergency: +91 240 245 8900</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-tealmed-border">
+          <i data-lucide="ambulance" class="w-3 h-3"></i>
+          ALS Ambulance Dispatch
+        </span>
+      </div>
+
+      <!-- Right: OPD Hours & Quick WhatsApp -->
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-1.5 text-slate-300">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-tealmed-light"></i>
+          <span>OPD: Mon–Sat 8:00 AM – 8:00 PM &nbsp;|&nbsp; Emergency: 24/7</span>
+        </div>
+        <button onclick="openWhatsApp('Hello Aurelia Hospital, I would like to book an appointment. Please assist me with available slots.')" class="inline-flex items-center gap-1.5 bg-tealmed hover:bg-tealmed-dark text-white font-semibold px-3 py-1 rounded-full transition-colors cursor-pointer">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Book via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY NAVIGATION HEADER
+  ========================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center text-white shadow-sm group-hover:bg-tealmed-dark transition-colors">
+          <!-- Minimalist architectural medical cross mark -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.35" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-lg font-extrabold tracking-tight text-navy">Aurelia</div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Multispeciality Hospital</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-navy transition-colors">About</a>
+        <a href="#departments" class="hover:text-navy transition-colors">Departments</a>
+        <a href="#doctors" class="hover:text-navy transition-colors">Doctors</a>
+        <a href="#gallery" class="hover:text-navy transition-colors">Gallery</a>
+        <a href="#diagnostics" class="hover:text-navy transition-colors">Diagnostics</a>
+        <a href="#stories" class="hover:text-navy transition-colors">Patient Care</a>
+        <a href="#contact" class="hover:text-navy transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Primary CTA -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#appointment" class="hidden xl:inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-tealmed-dark px-3 py-2 rounded-lg transition-colors">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          OPD Schedule
+        </a>
+        <button onclick="openWhatsApp('Hello Aurelia Multispeciality Hospital, I would like to schedule a consultation appointment.')" class="inline-flex items-center gap-2 bg-tealmed hover:bg-tealmed-dark text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp Appointment</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-lg border border-slate-200 text-navy hover:bg-slate-50">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-1 shadow-lg">
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">About Hospital</a>
+      <a href="#departments" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Centres of Excellence</a>
+      <a href="#doctors" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Specialist Doctors</a>
+      <a href="#gallery" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Campus &amp; Gallery</a>
+      <a href="#diagnostics" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Facilities &amp; Diagnostics</a>
+      <a href="#stories" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Patient Stories</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-alabaster hover:text-navy">Contact &amp; Location</a>
+        <a href="#appointment" class="mobile-link w-full inline-flex items-center justify-center gap-2 border border-slate-300 text-navy text-sm font-semibold py-2.5 rounded-xl">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          Fill Appointment Form
+        </a>
+        <button onclick="openWhatsApp('Hello Aurelia Multispeciality Hospital, I would like to book an appointment.')" class="w-full inline-flex items-center justify-center gap-2 bg-tealmed text-white text-sm font-semibold py-2.5 rounded-xl">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp Appointment
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         3. HERO SECTION
+    ========================================================== -->
+    <section id="about" class="bg-alabaster border-b border-slate-200/70 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2.5 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-navy shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-tealmed"></span>
+              NABH Accredited &nbsp;•&nbsp; Chhatrapati Sambhajinagar
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight text-navy leading-[1.08]">
+              Compassionate Care.<br />
+              <span class="editorial-serif font-normal italic text-tealmed-dark text-[1.12em]">Clinical Precision.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Aurelia Multispeciality Hospital &amp; Research Centre delivers evidence-based tertiary care across 18 specialities, backed by 24/7 emergency trauma &amp; cardiac response, modular operation theatres, and 45+ senior specialists.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <button onclick="openWhatsApp('Hello Aurelia Multispeciality Hospital, I would like to book an appointment with a specialist. Please share available OPD timings.')" class="inline-flex items-center justify-center gap-2.5 bg-tealmed hover:bg-tealmed-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Book Appointment on WhatsApp</span>
+              </button>
+              <a href="#departments" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-navy font-semibold px-6 py-3.5 rounded-xl transition-all">
+                <span>Explore Departments</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4 text-slate-500"></i>
+              </a>
+            </div>
+
+            <!-- Subtle Reassurance Line -->
+            <div class="pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-tealmed"></i>
+                Cashless TPA &amp; Ayushman Bharat
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="heart-pulse" class="w-4 h-4 text-tealmed"></i>
+                24/7 Cath Lab &amp; Level-3 ICU
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="microscope" class="w-4 h-4 text-tealmed"></i>
+                NABL Accredited Lab
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Editorial Visual with Overlapping Info Card -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-lg aspect-[4/3] sm:aspect-[16/12]">
+              <img
+                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85"
+                alt="Aurelia Multispeciality Hospital modern clinical facility"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/1200x900/0F172A/FFFFFF?text=Aurelia+Multispeciality+Hospital'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Overlapping Quick-Info Card (Bottom Left) -->
+            <div class="sm:absolute sm:-bottom-6 sm:-left-6 mt-4 sm:mt-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-xl max-w-xs w-full">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-tealmed-pale border border-tealmed-border flex items-center justify-center shrink-0 text-tealmed-dark">
+                  <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-tealmed-dark">24/7 Critical Response</div>
+                  <div class="text-sm font-bold text-navy mt-0.5">Emergency Trauma &amp; Cardiac Care</div>
+                  <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-4 text-xs text-slate-600">
+                    <span>Patient Satisfaction</span>
+                    <span class="font-bold text-navy">98.4%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Subtle Badge (Top Right) -->
+            <div class="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3.5 py-2 shadow-md absolute top-4 right-4">
+              <i data-lucide="award" class="w-4 h-4 text-tealmed"></i>
+              <span class="text-xs font-bold text-navy">NABH Entry &amp; Full Accredited</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TRUST & METRICS STRIP
+    ========================================================== -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 divide-y-0 lg:divide-x divide-slate-200">
+          <div class="flex flex-col items-start lg:px-6 first:lg:pl-0">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">180+</span>
+            <span class="text-sm font-semibold text-tealmed-dark mt-1">Inpatient Beds</span>
+            <span class="text-xs text-slate-500 mt-0.5">Including 42 ICU &amp; HDU beds</span>
+          </div>
+          <div class="flex flex-col items-start lg:px-6">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">45+</span>
+            <span class="text-sm font-semibold text-tealmed-dark mt-1">Senior Specialists</span>
+            <span class="text-xs text-slate-500 mt-0.5">DM, MCh, MD &amp; MS consultants</span>
+          </div>
+          <div class="flex flex-col items-start lg:px-6">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">24/7</span>
+            <span class="text-sm font-semibold text-tealmed-dark mt-1">Emergency &amp; ICU</span>
+            <span class="text-xs text-slate-500 mt-0.5">Trauma, stroke &amp; cardiac team</span>
+          </div>
+          <div class="flex flex-col items-start lg:px-6">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">50,000+</span>
+            <span class="text-sm font-semibold text-tealmed-dark mt-1">Lives Treated</span>
+            <span class="text-xs text-slate-500 mt-0.5">Across Marathwada since 2014</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4B. INFRASTRUCTURE BENTO SHOWCASE
+    ========================================================== -->
+    <section class="py-14 sm:py-20 bg-alabaster border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <div class="text-xs font-bold uppercase tracking-[0.16em] text-tealmed-dark mb-2">World-Class Infrastructure</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-navy">
+              Designed for clinical safety, quiet recovery, and patient dignity.
+            </h2>
+          </div>
+          <a href="#gallery" class="inline-flex items-center gap-1.5 text-sm font-bold text-tealmed-dark hover:text-navy transition-colors shrink-0">
+            <span>View Full Campus Gallery</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5">
+          <!-- Large Feature Image: Main Lobby & Atrium -->
+          <div class="md:col-span-7 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 group aspect-[16/10] md:aspect-auto md:min-h-[380px] cursor-pointer" onclick="openLightboxByIndex(0)">
+            <img
+              src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=85"
+              alt="Aurelia Hospital sunlit main atrium and patient reception lobby"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/1200x750/0F172A/FFFFFF?text=Main+Hospital+Atrium'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-tealmed px-2.5 py-1 rounded-full mb-2">Main Campus</span>
+              <h3 class="text-lg sm:text-xl font-bold">Main Hospital Atrium &amp; Reception</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Daylit architectural lobby with dedicated patient helpdesks &amp; express OPD check-in.</p>
+            </div>
+          </div>
+
+          <!-- Right Stacked 2 Images -->
+          <div class="md:col-span-5 grid grid-rows-2 gap-5">
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 group aspect-[16/9] md:aspect-auto cursor-pointer" onclick="openLightboxByIndex(5)">
+              <img
+                src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85"
+                alt="Automated NABL accredited pathology and clinical diagnostic laboratory"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.src='https://placehold.co/900x500/0F172A/FFFFFF?text=Diagnostic+Laboratory'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <h3 class="text-base font-bold">Automated Pathology &amp; Clinical Lab</h3>
+                <p class="text-xs text-slate-200">NABL-accredited 24/7 lab with digital report delivery.</p>
+              </div>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 group aspect-[16/9] md:aspect-auto cursor-pointer" onclick="openLightboxByIndex(7)">
+              <img
+                src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&q=85"
+                alt="Calm outpatient consultation corridor and patient care wing"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.src='https://placehold.co/900x500/0F172A/FFFFFF?text=Patient+Care+Corridor'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <h3 class="text-base font-bold">Patient Care Wing &amp; OPD Lounge</h3>
+                <p class="text-xs text-slate-200">Acoustic-insulated corridors designed for calm healing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. FACILITIES & DIAGNOSTICS
+    ========================================================== -->
+    <section id="diagnostics" class="py-16 sm:py-24 bg-alabaster border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Featured Side-by-Side Diagnostics Imaging Showcase -->
+        <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs grid lg:grid-cols-12 mb-12">
+          <div class="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto bg-slate-100 overflow-hidden group cursor-pointer" onclick="openLightboxByIndex(3)">
+            <img
+              src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85"
+              alt="3 Tesla MRI and 128-slice CT scan imaging suite at Aurelia Hospital"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/1200x800/0F172A/FFFFFF?text=3T+MRI+Imaging+Suite'"
+            />
+            <div class="absolute top-4 left-4 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-navy shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-tealmed"></span>
+              Same-Day Reporting
+            </div>
+          </div>
+          <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center">
+            <div class="text-xs font-bold uppercase tracking-[0.16em] text-tealmed-dark mb-2">Infrastructure &amp; Diagnostics</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+              Diagnostic accuracy under one roof.
+            </h2>
+            <p class="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed">
+              Our integrated radiology and pathology wing pairs wide-bore 3 Tesla MRI and 128-slice cardiac CT imaging with an automated NABL-accredited laboratory—shortening diagnosis-to-treatment time when every minute matters.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button onclick="openWhatsApp('Hello Aurelia Hospital, I would like to book an MRI / CT Scan or diagnostic lab test. Please share slot availability.')" class="inline-flex items-center gap-2 bg-tealmed hover:bg-tealmed-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Book Scan on WhatsApp</span>
+              </button>
+              <button onclick="openLightboxByIndex(3)" class="inline-flex items-center gap-2 bg-alabaster hover:bg-slate-100 border border-slate-200 text-navy text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                <span>Inspect Imaging Suite</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Testimonial 1 -->
+          <blockquote class="bg-alabaster border border-slate-200/80 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-500 mb-4">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                "When my father suffered sudden chest pain at 2 AM, the Aurelia emergency team wheeled him into the cath lab within 18 minutes. Dr. Deshmukh explained every step calmly. He is completely healthy today."
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-slate-200">
+              <div class="font-bold text-sm text-navy">Milind Joshi</div>
+              <div class="text-xs text-slate-500">Cardiology Patient Family • CIDCO, Chhatrapati Sambhajinagar</div>
+            </footer>
+          </blockquote>
+
+          <!-- Testimonial 2 -->
+          <blockquote class="bg-alabaster border border-slate-200/80 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-500 mb-4">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                "Both our delivery and NICU care were handled with extraordinary warmth. Dr. Anjali Patil and the nursing staff checked on us constantly. The cashless insurance desk took care of all paperwork seamlessly."
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-slate-200">
+              <div class="font-bold text-sm text-navy">Sneha &amp; Rohan Pawar</div>
+              <div class="text-xs text-slate-500">Obstetrics &amp; NICU • Jalna Road</div>
+            </footer>
+          </blockquote>
+
+          <!-- Testimonial 3 -->
+          <blockquote class="bg-alabaster border border-slate-200/80 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-500 mb-4">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                "Booking my mother's knee replacement follow-up via WhatsApp took under a minute. The hospital is spotless, quiet, and Dr. Kulkarni's physiotherapy team had her walking comfortably on day two."
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-slate-200">
+              <div class="font-bold text-sm text-navy">Prakash Shinde</div>
+              <div class="text-xs text-slate-500">Orthopaedics • Beed Bypass</div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. CASHLESS INSURANCE & TPA PARTNERS STRIP
+    ========================================================== -->
+    <section class="bg-alabaster border-t border-slate-200 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-7">
+          <div class="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Cashless Insurance &amp; Empanelled TPA Partners</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-slate-700">Star Health</div>
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-slate-700">HDFC ERGO</div>
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-slate-700">ICICI Lombard</div>
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-slate-700">Bajaj Allianz</div>
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-tealmed-dark">Ayushman Bharat</div>
+          <div class="bg-white border border-slate-200 rounded-xl py-4 px-3 text-center text-sm font-bold text-slate-700">CGHS</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       11. COMPREHENSIVE FOOTER
+  ========================================================== -->
+  <footer id="contact" class="bg-navy text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+
+        <!-- Brand & Address -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-tealmed flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14" />
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.35" stroke-width="1.5" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg font-extrabold text-white leading-tight">Aurelia</div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-tealmed-light">Multispeciality Hospital</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Plot No. 42, Jalna Road, Near Prozone Mall, CIDCO N-2, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra – 431003.
+          </p>
+
+          <!-- Editorial Highlight Card -->
+          <div class="bg-navy text-white rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-tealmed-light mb-2">Home Sample Collection</div>
+              <h3 class="text-lg font-bold">Preventive Health Packages</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Executive Cardiac, Diabetes, Women's Wellness, and Senior Citizen check-ups with physician consultation included.
+              </p>
+            </div>
+            <button onclick="openWhatsApp('Hello Aurelia Hospital, I would like details and pricing for Preventive Health Check-up Packages.')" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-tealmed-light hover:text-white transition-colors cursor-pointer">
+              <span>Request Package Brochure</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8B. INTERACTIVE CAMPUS & FACILITIES GALLERY
+    ========================================================== -->
+    <section id="gallery" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="text-xs font-bold uppercase tracking-[0.16em] text-tealmed-dark mb-2">Campus &amp; Facilities Gallery</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+              Inside Aurelia Multispeciality Hospital.
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+              Explore our sunlit atriums, laminar airflow modular operation theatres, critical care ICUs, and private recovery suites. Click any image to view full-screen.
+            </p>
+          </div>
+
+          <!-- Gallery Filter Pills -->
+          <div id="gallery-filters" class="flex flex-wrap gap-2">
+            <button data-gallery-filter="all" class="gallery-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-navy text-white border-navy cursor-pointer">All (8)</button>
+            <button data-gallery-filter="infrastructure" class="gallery-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:border-slate-300 cursor-pointer">Infrastructure</button>
+            <button data-gallery-filter="ot" class="gallery-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:border-slate-300 cursor-pointer">Operation Theatres</button>
+            <button data-gallery-filter="diagnostics" class="gallery-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:border-slate-300 cursor-pointer">Diagnostics</button>
+            <button data-gallery-filter="suites" class="gallery-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-600 border-slate-200 hover:border-slate-300 cursor-pointer">Patient Suites</button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIGHTBOX MODAL FOR FULL-SCREEN GALLERY PREVIEW
+    ========================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-navy/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Facility Image Preview">
+      <button id="lightbox-close" aria-label="Close gallery preview" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <button id="lightbox-prev" aria-label="Previous image" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <button id="lightbox-next" aria-label="Next image" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+
+      <div class="max-w-5xl w-full flex flex-col items-center">
+        <div class="w-full rounded-2xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl max-h-[72vh] flex items-center justify-center">
+          <img id="lightbox-img" src="" alt="" class="w-full max-h-[72vh] object-contain" />
+        </div>
+        <div class="mt-4 text-center max-w-2xl">
+          <div id="lightbox-badge" class="inline-block text-[10px] font-bold uppercase tracking-widest text-tealmed-light mb-1"></div>
+          <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white"></h3>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING ONE-CLICK WHATSAPP BUTTON
+  ========================================================== -->
+  <button
+    onclick="openWhatsApp('Hello Aurelia Multispeciality Hospital, I would like to book an appointment or speak with the helpdesk.')"
+    aria-label="Book appointment on WhatsApp"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 bg-[#0D9488] hover:bg-[#0F766E] text-white font-semibold px-4 sm:px-5 py-3.5 rounded-full shadow-xl shadow-teal-900/25 border border-white/20 transition-all hover:scale-[1.03] cursor-pointer"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline text-sm">WhatsApp Appointment</span>
+  </button>
+
+  <!-- =========================================================
+       SUBTLE CONFIRMATION TOAST
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-24 right-5 z-50 max-w-sm bg-navy text-white border border-slate-700 rounded-xl px-4 py-3.5 shadow-2xl transform translate-y-6 opacity-0 pointer-events-none transition-all duration-300 flex items-start gap-3">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-tealmed-light shrink-0 mt-0.5"></i>
+    <div class="text-xs leading-relaxed">
+      <div class="font-bold text-white" id="toast-title">Opening WhatsApp Desk</div>
+      <div class="text-slate-300 mt-0.5" id="toast-desc">Your pre-filled appointment request is ready to send.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVITY
+  ========================================================== -->
+  <script>
+    const HOSPITAL_WHATSAPP_NUMBER = "919876543210";
+
+    // Departments Data
+    const departments = [
+      {
+        name: "Cardiology & Interventional Care",
+        category: "surgical",
+        icon: "heart-pulse",
+        hod: "Dr. Arvind Deshmukh",
+        availability: "24/7 Cath Lab & OPD Mon–Sat",
+        summary: "Comprehensive cardiac diagnostics, emergency angioplasty, and preventive heart failure management.",
+        procedures: ["Coronary Angiography & PTCA", "Pacemaker & ICD Implantation", "2D Echo & TMT Stress Test", "Heart Failure Clinic"]
+      },
+      {
+        name: "Neurology & Spine Surgery",
+        category: "surgical",
+        icon: "brain",
+        hod: "Dr. Meenakshi Kulkarni",
+        availability: "OPD Mon–Sat • 24/7 Stroke Unit",
+        summary: "Dedicated stroke thrombolysis, epilepsy care, and minimally invasive endoscopic spine surgeries.",
+        procedures: ["Acute Stroke Thrombolysis", "Microdiscectomy & Spine Fusion", "EEG & Nerve Conduction Study", "Brain Tumour Surgery"]
+      },
+      {
+        name: "Orthopaedics & Joint Replacement",
+        category: "surgical",
+        icon: "bone",
+        hod: "Dr. Siddharth Kulkarni",
+        availability: "OPD Mon–Sat • Trauma 24/7",
+        summary: "Robotic-assisted knee & hip replacement, sports injury arthroscopy, and complex fracture care.",
+        procedures: ["Total Knee & Hip Replacement", "ACL / Meniscus Arthroscopy", "Complex Trauma Fixation", "Post-Op Physiotherapy"]
+      },
+      {
+        name: "Obstetrics & Gynaecology",
+        category: "family",
+        icon: "baby",
+        hod: "Dr. Anjali Patil",
+        availability: "OPD Mon–Sat • Labour Suite 24/7",
+        summary: "High-risk pregnancy management, painless deliveries, and laparoscopic gynaecological procedures.",
+        procedures: ["High-Risk Pregnancy Care", "Painless Normal Delivery", "Laparoscopic Hysterectomy", "PCOS & Fertility Counselling"]
+      },
+      {
+        name: "Paediatrics & NICU",
+        category: "family",
+        icon: "smile",
+        hod: "Dr. Vivek Jadhav",
+        availability: "Level-III NICU 24/7 • OPD Daily",
+        summary: "Neonatal intensive care for premature infants, immunisations, and adolescent wellness clinics.",
+        procedures: ["Level-III NICU & Ventilator Care", "Vaccination & Growth Tracking", "Paediatric Asthma Clinic", "Newborn Jaundice Phototherapy"]
+      },
+      {
+        name: "General & Laparoscopic Surgery",
+        category: "surgical",
+    // Featured Specialist Doctors Data (Exclusively 2 Lead Indian Specialists)
+    const doctors = [
+      {
+        name: "Dr. Rajesh Deshmukh",
+        role: "Senior Interventional Cardiologist",
+        dept: "Cardiology & Interventional Care",
+        credentials: "MBBS, MD (Medicine), DM (Cardiology)",
+        exp: "18+ Years Experience",
+        timing: "Mon–Sat: 10:00 AM – 2:00 PM",
+        languages: "English, Hindi, Marathi",
+        bio: "Pioneer in complex radial angioplasties, pacemaker implantations, and preventive heart failure management across Marathwada.",
+        image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85"
+      },
+      {
+        name: "Dr. Ananya Kulkarni",
+        role: "Chief Neurologist & Stroke Specialist",
+        dept: "Neurology & Spine Surgery",
+        credentials: "MBBS, MD (Medicine), DM (Neurology)",
+        exp: "14+ Years Experience",
+        timing: "Mon–Sat: 11:00 AM – 4:00 PM",
+        languages: "English, Hindi, Marathi",
+        bio: "Specialises in acute stroke thrombolysis, refractory epilepsy, movement disorders, and comprehensive neuro-rehabilitation.",
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85"
+      }
+    ];
+
+    // Featured Specialist Doctors Data
+    const doctors = [
+      {
+        name: "Dr. Arvind Deshmukh",
+        dept: "Cardiology & Interventional Care",
+        credentials: "MBBS, MD (Med), DM (Cardiology)",
+        exp: "18+ Years Experience",
+        timing: "Mon–Sat: 10:00 AM – 2:00 PM",
+        image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Anjali Patil",
+        dept: "Obstetrics & Gynaecology",
+        credentials: "MBBS, MS (OBGY), FMAS",
+        exp: "15+ Years Experience",
+        timing: "Mon–Sat: 11:00 AM – 4:00 PM",
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Siddharth Kulkarni",
+        dept: "Orthopaedics & Joint Replacement",
+        credentials: "MBBS, MS (Ortho), Fellowship (Germany)",
+        exp: "14+ Years Experience",
+        timing: "Mon–Sat: 9:30 AM – 1:30 PM",
+        image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Meenakshi Kulkarni",
+        dept: "Neurology & Spine Surgery",
+        credentials: "MBBS, MS, MCh (Neurosurgery)",
+        exp: "16+ Years Experience",
+        timing: "Mon–Fri: 4:00 PM – 7:30 PM",
+        image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Vivek Jadhav",
+        dept: "Paediatrics & NICU",
+        credentials: "MBBS, MD (Paediatrics), IAP Fellow",
+        exp: "12+ Years Experience",
+        timing: "Mon–Sat: 10:00 AM – 5:00 PM",
+        image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Rajeshwar Chavan",
+        dept: "General & Laparoscopic Surgery",
+        credentials: "MBBS, MS (Gen Surg), FIAGES",
+        exp: "20+ Years Experience",
+        timing: "Mon–Sat: 9:00 AM – 1:00 PM",
+        image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Priya Nandedkar",
+        dept: "Oncology & Chemotherapy",
+        credentials: "MBBS, MD, DM (Medical Oncology)",
+        exp: "11+ Years Experience",
+        timing: "Tue–Sat: 11:30 AM – 3:30 PM",
+        image: "https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Dr. Sameer Bhosale",
+        dept: "Nephrology & Dialysis",
+        credentials: "MBBS, MD (Med), DM (Nephrology)",
+        exp: "13+ Years Experience",
+        timing: "Mon–Sat: 5:00 PM – 8:00 PM",
+        image: "https://images.unsplash.com/photo-1612349316228-5942a9b489c2?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // Toast notification helper
+    let toastTimeout;
+    function showToast(title, desc) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-desc").textContent = desc;
+      toast.classList.remove("translate-y-6", "opacity-0", "pointer-events-none");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-6", "opacity-0", "pointer-events-none");
+      }, 4200);
+    }
+
+    // Core WhatsApp opener
+    function openWhatsApp(message) {
+      const encoded = encodeURIComponent(message);
+      const url = `https://wa.me/${HOSPITAL_WHATSAPP_NUMBER}?text=${encoded}`;
+      showToast("Opening WhatsApp Appointment Desk", "Your pre-filled consultation message is ready to send.");
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Render Departments
+    function renderDepartments(filter = "all") {
+      const grid = document.getElementById("departments-grid");
+      const filtered = filter === "all" ? departments : departments.filter(d => d.category === filter);
+
+      grid.innerHTML = filtered.map((dept, idx) => `
+        <article class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between clinical-card">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-tealmed-pale border border-tealmed-border text-tealmed-dark flex items-center justify-center mb-4">
+              <i data-lucide="${dept.icon}" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-[17px] font-bold text-navy leading-snug">${dept.name}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 font-medium">${dept.availability}</p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${dept.summary}</p>
+
+            <!-- Expandable Key Procedures -->
+            <button type="button" onclick="toggleDeptDetails(${idx})" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:text-tealmed-dark cursor-pointer">
+              <span id="dept-toggle-text-${idx}">View Key Procedures</span>
+              <i data-lucide="chevron-down" id="dept-chevron-${idx}" class="w-3.5 h-3.5 transition-transform"></i>
+            </button>
+
+            <div id="dept-details-${idx}" class="dept-details">
+              <div class="dept-details-inner">
+                <ul class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+                  ${dept.procedures.map(p => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tealmed mt-1.5 shrink-0"></span><span>${p}</span></li>`).join("")}
+                </ul>
+                <div class="mt-3 text-[11px] font-semibold text-slate-500">HOD: <span class="text-navy">${dept.hod}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="openWhatsApp('Hello Aurelia Hospital, I would like to book a consultation in the ${dept.name} department. Please share available doctor slots.')"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-alabaster hover:bg-tealmed hover:text-white border border-slate-200 hover:border-tealmed text-navy text-xs font-bold py-2.5 rounded-xl transition-all cursor-pointer"
+          >
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Consult on WhatsApp</span>
+          </button>
+        </article>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    function toggleDeptDetails(idx) {
+      const panel = document.getElementById(`dept-details-${idx}`);
+      const text = document.getElementById(`dept-toggle-text-${idx}`);
+    // Render Doctors (Spacious 2-column horizontal editorial cards)
+    function renderDoctors() {
+      const grid = document.getElementById("doctors-grid");
+
+      grid.innerHTML = doctors.map(doc => `
+        <article class="bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col sm:flex-row clinical-card shadow-xs">
+          <div class="sm:w-5/12 aspect-[4/3] sm:aspect-auto bg-slate-100 overflow-hidden shrink-0">
+            <img
+              src="${doc.image}"
+              alt="${doc.name}"
+              class="w-full h-full object-cover object-top"
+              onerror="this.src='https://placehold.co/600x750/F8FAFC/0F172A?text=${encodeURIComponent(doc.name)}'"
+            />
+          </div>
+          <div class="sm:w-7/12 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-tealmed-dark bg-tealmed-pale border border-tealmed-border px-2.5 py-1 rounded-full">
+                ${doc.role}
+              </div>
+              <h3 class="text-2xl font-extrabold text-navy mt-3">${doc.name}</h3>
+              <p class="text-xs font-semibold text-slate-600 mt-1">${doc.credentials}</p>
+              <p class="text-sm text-slate-600 mt-3 leading-relaxed">${doc.bio}</p>
+
+              <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="award" class="w-4 h-4 text-tealmed shrink-0"></i>
+                  <span class="font-medium text-navy">${doc.exp}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="clock" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  <span>OPD: ${doc.timing}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="languages" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  <span>${doc.languages}</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="openWhatsApp('Hello Aurelia Hospital, I would like to book an appointment with ${doc.name} (${doc.role}). Please share the earliest available OPD slot.')"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-tealmed hover:bg-tealmed-dark text-white text-sm font-bold py-3 rounded-xl shadow-xs transition-colors cursor-pointer"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Book Appointment on WhatsApp</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    // Sync Preferred Doctor dropdown with selected Department
+    function populateBookingDoctors(selectedDept) {
+      const select = document.getElementById("booking-doctor");
+      const list = selectedDept ? doctors.filter(d => d.dept === selectedDept) : doctors;
+      select.innerHTML = `<option value="Any Available Specialist">Any Available Specialist</option>` +
+        list.map(d => `<option value="${d.name}">${d.name} (${d.dept.split(' ')[0]})</option>`).join("");
+    }
+
+    // Campus & Facilities Gallery Data (8 High-Resolution Hospital Photos)
+    const galleryItems = [
+      {
+        title: "Main Hospital Atrium & Reception",
+        category: "infrastructure",
+        badge: "Infrastructure",
+        caption: "Sunlit architectural lobby featuring dedicated patient helpdesks, express OPD check-in, and wheelchair-accessible walkways.",
+        image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "Modular Operation Theatre (OT)",
+        category: "ot",
+        badge: "Operation Theatres",
+        caption: "HEPA-filtered laminar airflow surgical suite equipped for cardiac, neuro-microsurgery, and robotic-assisted joint replacement.",
+        image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "24/7 Critical Care & ICU Unit",
+        category: "ot",
+        badge: "Operation Theatres",
+        caption: "Level-3 Intensive Care Unit with multiparameter bedside monitoring, dedicated ventilators, and round-the-clock intensivist cover.",
+        image: "https://images.unsplash.com/photo-1519494080410-f9aa76cb4283?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "3 Tesla MRI & Advanced Diagnostics Suite",
+        category: "diagnostics",
+        badge: "Diagnostics",
+        caption: "Wide-bore, low-radiation neuroimaging and cardiac CT angiography suite delivering same-day radiologist reporting.",
+        image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "Executive Private Patient Suite",
+        category: "suites",
+        badge: "Patient Suites",
+        caption: "Calm, natural-light private recovery suite with attendant sofa bed, nurse-call automation, and acoustic insulation.",
+        image: "https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "Automated Pathology & Clinical Lab",
+        category: "diagnostics",
+        badge: "Diagnostics",
+        caption: "NABL-accredited automated biochemistry, haematology, and microbiology laboratory with instant digital WhatsApp report delivery.",
+        image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "Emergency & Trauma Care Bay",
+        category: "infrastructure",
+        badge: "Infrastructure",
+        caption: "Rapid-response triage bays directly linked to ALS ambulance arrival, CT imaging, and emergency cardiac catheterisation.",
+        image: "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        title: "Outpatient Consultation Lounge",
+        category: "suites",
+        badge: "Patient Suites",
+        caption: "Quiet, spacious outpatient corridors and consultation waiting lounge designed to keep families comfortable before appointments.",
+        image: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=85"
+      }
+    ];
+
+    let activeLightboxIndex = 0;
+
+    function renderGallery(filter = "all") {
+      const grid = document.getElementById("gallery-grid");
+      const items = filter === "all" ? galleryItems : galleryItems.filter(i => i.category === filter);
+
+      grid.innerHTML = items.map(item => {
+        const globalIndex = galleryItems.indexOf(item);
+        return `
+          <figure onclick="openLightboxByIndex(${globalIndex})" class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3] cursor-pointer clinical-card">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=${encodeURIComponent(item.title)}'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/15 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-navy flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </div>
+            <figcaption class="absolute bottom-3.5 left-4 right-4 text-white">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-tealmed-light mb-0.5">${item.badge}</div>
+              <div class="text-sm font-bold leading-snug">${item.title}</div>
+            </figcaption>
+          </figure>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function openLightboxByIndex(index) {
+      activeLightboxIndex = (index + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[activeLightboxIndex];
+      const modal = document.getElementById("lightbox-modal");
+      document.getElementById("lightbox-img").src = item.image;
+      document.getElementById("lightbox-img").alt = item.title;
+      document.getElementById("lightbox-badge").textContent = item.badge;
+      document.getElementById("lightbox-title").textContent = item.title;
+      document.getElementById("lightbox-caption").textContent = item.caption;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // Initialize Page
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDepartments();
+      renderDoctors();
+      renderGallery();
+      populateBookingDoctors("");
+
+      // Gallery Filter Pills
+      document.querySelectorAll(".gallery-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".gallery-filter-btn").forEach(b => {
+            b.classList.remove("bg-navy", "text-white", "border-navy");
+            b.classList.add("bg-white", "text-slate-600", "border-slate-200");
+          });
+          btn.classList.remove("bg-white", "text-slate-600", "border-slate-200");
+          btn.classList.add("bg-navy", "text-white", "border-navy");
+          renderGallery(btn.dataset.galleryFilter);
+        });
+      });
+
+      // Lightbox controls
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", () => openLightboxByIndex(activeLightboxIndex - 1));
+      document.getElementById("lightbox-next").addEventListener("click", () => openLightboxByIndex(activeLightboxIndex + 1));
+      document.getElementById("lightbox-modal").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-modal") closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        const isOpen = !document.getElementById("lightbox-modal").classList.contains("hidden");
+        if (!isOpen) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightboxByIndex(activeLightboxIndex - 1);
+        if (e.key === "ArrowRight") openLightboxByIndex(activeLightboxIndex + 1);
+      });
+          btn.classList.remove("bg-white", "text-slate-600", "border-slate-200");
+          btn.classList.add("bg-navy", "text-white", "border-navy");
+          renderDepartments(btn.dataset.filter);
+        });
+      });
+
+      // Booking Dept -> sync doctors
+      document.getElementById("booking-dept").addEventListener("change", (e) => {
+        populateBookingDoctors(e.target.value);
+      });
+
+      // Smart WhatsApp Appointment Form Submit
+      document.getElementById("whatsapp-booking-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dept = document.getElementById("booking-dept").value;
+        const doctor = document.getElementById("booking-doctor").value;
+        const date = document.getElementById("booking-date").value;
+        const slot = document.querySelector('input[name="time-slot"]:checked').value;
+        const name = document.getElementById("booking-name").value.trim();
+        const phone = document.getElementById("booking-phone").value.trim();
+        const notes = document.getElementById("booking-notes").value.trim();
+
+        let msg = `*Appointment Request — Aurelia Multispeciality Hospital*\n\n`;
+        msg += `• *Patient Name:* ${name}\n`;
+        msg += `• *Phone:* ${phone}\n`;
+        msg += `• *Department:* ${dept}\n`;
+        msg += `• *Preferred Doctor:* ${doctor}\n`;
+        msg += `• *Preferred Date:* ${date}\n`;
+        msg += `• *Time Slot:* ${slot}\n`;
+        if (notes) msg += `• *Notes:* ${notes}\n`;
+        msg += `\nPlease confirm the appointment slot. Thank you.`;
+
+        openWhatsApp(msg);
+      });
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-link").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Header shadow on scroll
+      window.addEventListener("scroll", () => {
+        const header = document.getElementById("site-header");
+        if (window.scrollY > 10) {
+          header.classList.add("shadow-sm");
+        } else {
+          header.classList.remove("shadow-sm");
+        }
+      });
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
